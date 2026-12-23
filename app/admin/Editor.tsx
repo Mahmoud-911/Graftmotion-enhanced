@@ -736,28 +736,8 @@ export default function Editor({
             {f("skyTint", "Sky tint", "color")}
             {f("speed", "Transition duration", "range")}
             <p className="muted">
-              Set either glow to zero to turn it off. Visitors with reduced
-              motion see a still sky.
-            </p>
-            <p className="muted">
-              On this browser only ·{" "}
-              <a
-                style={{ textDecoration: "underline" }}
-                href="/#motion=on"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Enable full motion
-              </a>{" "}
-              /{" "}
-              <a
-                style={{ textDecoration: "underline" }}
-                href="/#motion=system"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Use system setting
-              </a>
+              Motion effects apply to all visitors, including those whose device
+              requests reduced motion. Set either glow to zero to turn it off.
             </p>
             {f("mono", "Monochrome covers", "switch")}
           </>

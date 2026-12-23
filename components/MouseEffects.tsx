@@ -74,9 +74,7 @@ export function MouseEffects({
   root,
   cursor,
   glass,
-  instant,
 }: {
-  instant: boolean;
   root: RefObject<HTMLElement | null>;
   cursor: boolean;
   glass: boolean;
@@ -120,7 +118,7 @@ export function MouseEffects({
               : target.closest("a,button,summary")
                 ? "link"
                 : "dot";
-          if (instant || !dot.dataset.mode) {
+          if (!dot.dataset.mode) {
             x.jump(e.clientX);
             y.jump(e.clientY);
           } else {
@@ -164,7 +162,7 @@ export function MouseEffects({
       window.removeEventListener("scroll", hide);
       media.removeEventListener("change", hide);
     };
-  }, [root, cursor, glass, instant, x, y]);
+  }, [root, cursor, glass, x, y]);
   return (
     <motion.div
       className="pointer"

@@ -34,7 +34,7 @@ import { motion } from "motion/react";
 import type { Content, Entry, Section, Key } from "@/lib/content";
 import "./portfolio.css";
 import { canHover, MouseEffects, NoteCursor } from "./MouseEffects";
-import { Sky, useMotionPreference } from "./Sky";
+import { Sky } from "./Sky";
 import { GlassLinks, Glow, Inquiry, usePlayback, useVisits } from "./Studio";
 
 const live = (items: Entry[]) => items.filter((i) => !i.hidden);
@@ -436,8 +436,7 @@ export default function Portfolio({
   }
   const root = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState(false);
-  const reduced = useMotionPreference();
-  const animate = a.animation && !reduced;
+  const animate = a.animation;
   const studio = d.studio;
   const analytics = studio.analytics && !preview;
   useVisits(analytics);
@@ -779,12 +778,11 @@ export default function Portfolio({
         home ? "home" : "subpage",
       ].join(" ")}
     >
-      {a.animation && !selected && (a.cursor || a.interactiveGlass) && (
+      {animate && !selected && (a.cursor || a.interactiveGlass) && (
         <MouseEffects
           root={root}
           cursor={a.cursor}
-          instant={reduced}
-          glass={animate && a.interactiveGlass}
+          glass={a.interactiveGlass}
         />
       )}
       {preview && (

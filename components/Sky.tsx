@@ -1,49 +1,7 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { Content } from "@/lib/content";
 import "./sky.css";
-
-export function useMotionPreference() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const key = "gm-full-motion";
-    let full = false;
-    function update() {
-      const request = location.hash;
-      try {
-        full = localStorage.getItem(key) === "yes";
-      } catch {}
-      if (request === "#motion=on" || request === "#motion=system") {
-        full = request === "#motion=on";
-        try {
-          if (full) localStorage.setItem(key, "yes");
-          else localStorage.removeItem(key);
-        } catch {}
-        history.replaceState(
-          history.state,
-          "",
-          location.pathname + location.search,
-        );
-      }
-      document.documentElement.toggleAttribute("data-full-motion", full);
-      setReduced(!full && media.matches);
-    }
-    update();
-    media.addEventListener("change", update);
-    window.addEventListener("hashchange", update);
-    window.addEventListener("storage", update);
-    window.addEventListener("pageshow", update);
-    return () => {
-      media.removeEventListener("change", update);
-      window.removeEventListener("hashchange", update);
-      window.removeEventListener("storage", update);
-      window.removeEventListener("pageshow", update);
-      document.documentElement.removeAttribute("data-full-motion");
-    };
-  }, []);
-  return reduced;
-}
 
 // Stable star positions let the server and client render the same sky.
 function stars(seed: number, count: number) {
