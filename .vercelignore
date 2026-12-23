@@ -1,0 +1,6 @@
+.storage/
+.vercel/
+.env*
+concepts/
+*.log
+*.tsbuildinfo

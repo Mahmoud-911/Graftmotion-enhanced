@@ -1,0 +1,98 @@
+{
+  "site": {
+    "title": "GRAFTMOTION",
+    "subtitle": "Reliable Direction-aligned Videos. Guaranteed.",
+    "email": "graftmotionfx@gmail.com",
+    "ctaText": "Work With Me",
+    "ctaUrl": "https://www.instagram.com/graftmotion.vfx/"
+  },
+  "hero": {
+    "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1778682696/gogsgaxuka9tt2iz7xo2.mp4"
+  },
+  "clients": [
+    {
+      "id": "b114402d-2eba-4c81-9cd9-735afc0998ef",
+      "name": "High End Dubai",
+      "logo": "https://res.cloudinary.com/db0ncejzp/image/upload/v1777306867/fur1yezgw7qlyd0iu0ms.png"
+    },
+    {
+      "id": "a24b5147-b430-48f7-802c-4e254e157f53",
+      "name": "Movo Training App",
+      "logo": "https://res.cloudinary.com/db0ncejzp/image/upload/v1777307022/qvujqiixydnlltcdjdwg.jpg"
+    },
+    {
+      "id": "b247faa1-0d75-4a43-880c-61403dea6785",
+      "name": "SpotUp",
+      "logo": "https://res.cloudinary.com/db0ncejzp/image/upload/v1777307067/vfgfxghfmncrlcofmtcw.jpg"
+    },
+    {
+      "id": "1563a2c5-be25-4eb3-819f-203ef254a83c",
+      "name": "Flee App",
+      "logo": "https://res.cloudinary.com/db0ncejzp/image/upload/v1789399009/g9bnh3qh3cl67ij6xkpn.png"
+    }
+  ],
+  "featuredWork": [
+    {
+      "id": "8076a807-5a0a-460a-956f-feac8abc1e7c",
+      "title": "Pinterest Ui Animation",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1778691981/xem5kubzdlskopvogszi.png",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1778689642/ultofpislghf9r9u3q6l.mp4"
+    },
+    {
+      "id": "49f4cb78-308c-4eed-bf42-c73ce2090019",
+      "title": "Spotup Website Promo",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1778692554/r2wjzfulbf5ar3ozbxcr.jpg",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1778692021/wecjznxypwqgzz08bqha.mp4"
+    },
+    {
+      "id": "93b72158-5fd0-4c9f-bd14-d6fd7f3710ae",
+      "title": "HED Product Promo",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1778693199/acegjtli4dwzstvhjjse.png",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1778692814/m2ku4g3jzgbszq1ij4so.mp4"
+    },
+    {
+      "id": "5782c668-bbc3-4846-bacd-f5728dd8af92",
+      "title": "Carloop",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1778693303/baquhcghsw52vfqmeips.png",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1778693266/agx7zsdgxr8stvgy6xs1.mp4"
+    }
+  ],
+  "moreWork": [
+    {
+      "id": "65c008e8-acc8-4dea-9951-645eca63cb91",
+      "title": "",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1777262514/w796ruqeyvhynwumuxme.png",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1777262461/ejc2kpqmxntyasbyxrkp.mp4"
+    },
+    {
+      "id": "c76eec5c-e7c6-4724-8e81-ff07c2c2ef0a",
+      "title": "",
+      "thumbnail": "https://res.cloudinary.com/db0ncejzp/image/upload/v1777263294/gqpstyuuowowtknz0srf.png",
+      "videoUrl": "https://res.cloudinary.com/db0ncejzp/video/upload/v1777262591/yecvlhb0a3sjfgvnwdig.mp4"
+    },
+    {
+      "id": "2a9a102b-630b-47d7-bdb1-1f447e1ca1ab",
+      "title": "",
+      "thumbnail": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "be9187c3-cc00-418a-96f4-0cf2e4e4c070",
+      "title": "",
+      "thumbnail": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "6a696db6-127b-4bdc-8eed-07b3138c3b17",
+      "title": "",
+      "thumbnail": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "d220a561-7e19-426f-9677-dda7dec682de",
+      "title": "",
+      "thumbnail": "",
+      "videoUrl": ""
+    }
+  ]
+}
