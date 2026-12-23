@@ -132,6 +132,8 @@ export const schema = z.object({
     liquidNav: z.boolean().default(true),
     expansion: z.boolean().default(true),
     glow: z.number().min(0).max(100).default(52),
+    skyStrength: z.number().min(0).max(100).default(72),
+    skyTint: color.default("#abbfff"),
     speed: z.number().min(150).max(900).default(480),
     mono: z.boolean(),
   }),

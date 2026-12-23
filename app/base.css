@@ -67,12 +67,12 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-full-motion]) {
     scroll-behavior: auto;
   }
-  *,
-  *:after,
-  *:before {
+  html:not([data-full-motion]) *,
+  html:not([data-full-motion]) *:after,
+  html:not([data-full-motion]) *:before {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

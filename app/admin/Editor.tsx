@@ -427,7 +427,7 @@ export default function Editor({
         {kind === "range"
           ? " · " +
             val +
-            (key.endsWith(".glow")
+            (key.endsWith(".glow") || key.endsWith(".skyStrength")
               ? "%"
               : key.endsWith(".speed")
                 ? " ms"
@@ -459,7 +459,7 @@ export default function Editor({
             max={
               key === "appearance.speed"
                 ? 900
-                : key === "appearance.glow"
+                : key === "appearance.glow" || key === "appearance.skyStrength"
                   ? 100
                   : 60
             }
@@ -732,10 +732,32 @@ export default function Editor({
             {f("liquidNav", "Liquid glass navigation", "switch")}
             {f("expansion", "Expand from project cover", "switch")}
             {f("glow", "Ambient video glow", "range")}
+            {f("skyStrength", "Starlight and background glow", "range")}
+            {f("skyTint", "Sky tint", "color")}
             {f("speed", "Transition duration", "range")}
             <p className="muted">
-              Motion effects respect the visitor’s reduced motion setting. Set
-              glow to zero to turn it off.
+              Set either glow to zero to turn it off. Visitors with reduced
+              motion see a still sky.
+            </p>
+            <p className="muted">
+              On this browser only ·{" "}
+              <a
+                style={{ textDecoration: "underline" }}
+                href="/#motion=on"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Enable full motion
+              </a>{" "}
+              /{" "}
+              <a
+                style={{ textDecoration: "underline" }}
+                href="/#motion=system"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Use system setting
+              </a>
             </p>
             {f("mono", "Monochrome covers", "switch")}
           </>

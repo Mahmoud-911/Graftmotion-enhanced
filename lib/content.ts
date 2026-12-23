@@ -32,6 +32,8 @@ export const defaultAppearance: Content["appearance"] = {
   liquidNav: true,
   expansion: true,
   glow: 52,
+  skyStrength: 72,
+  skyTint: "#abbfff",
   speed: 480,
   mono: true,
 };

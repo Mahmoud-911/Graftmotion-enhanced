@@ -34,6 +34,7 @@ import { motion } from "motion/react";
 import type { Content, Entry, Section, Key } from "@/lib/content";
 import "./portfolio.css";
 import { canHover, MouseEffects, NoteCursor } from "./MouseEffects";
+import { Sky, useMotionPreference } from "./Sky";
 import { GlassLinks, Glow, Inquiry, usePlayback, useVisits } from "./Studio";
 
 const live = (items: Entry[]) => items.filter((i) => !i.hidden);
@@ -435,14 +436,7 @@ export default function Portfolio({
   }
   const root = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+  const reduced = useMotionPreference();
   const animate = a.animation && !reduced;
   const studio = d.studio;
   const analytics = studio.analytics && !preview;
@@ -785,11 +779,12 @@ export default function Portfolio({
         home ? "home" : "subpage",
       ].join(" ")}
     >
-      {animate && !selected && (a.cursor || a.interactiveGlass) && (
+      {a.animation && !selected && (a.cursor || a.interactiveGlass) && (
         <MouseEffects
           root={root}
           cursor={a.cursor}
-          glass={a.interactiveGlass}
+          instant={reduced}
+          glass={animate && a.interactiveGlass}
         />
       )}
       {preview && (
@@ -815,11 +810,7 @@ export default function Portfolio({
           {menu ? <X /> : <Menu />}
         </button>
       </header>
-      {a.background && (
-        <div className="sky">
-          <img src={a.background} alt="" fetchPriority="high" />
-        </div>
-      )}
+      <Sky appearance={a} moving={animate} paused={!!selected} />
       {home && (
         <>
           <div className={"intro " + i.alignment}>
