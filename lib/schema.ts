@@ -54,7 +54,27 @@ const section = z.object({
 });
 export type Section = z.infer<typeof section>;
 export const galleryLabels = { more: "Show more", less: "Show less" };
+export const studioDefaults = {
+  availability: "Available" as const,
+  inquiry: true,
+  useFormLink: true,
+  formTitle: "Start a project",
+  submit: "Send project brief",
+  success: "Thanks for the brief. I’ll get back to you by email.",
+  analytics: true,
+};
 export const schema = z.object({
+  studio: z
+    .object({
+      availability: z.enum(["Available", "Booked", "Hidden"]),
+      inquiry: z.boolean(),
+      useFormLink: z.boolean(),
+      formTitle: str.trim().min(1),
+      submit: str.trim().min(1),
+      success: str.trim().min(1),
+      analytics: z.boolean(),
+    })
+    .default(studioDefaults),
   gallery: z.object({ more: str, less: str }).default(galleryLabels),
   intro: z.object({
     role: str,
@@ -109,6 +129,10 @@ export const schema = z.object({
     cursor: z.boolean(),
     interactiveGlass: z.boolean().default(true),
     hoverPreviews: z.boolean().default(true),
+    liquidNav: z.boolean().default(true),
+    expansion: z.boolean().default(true),
+    glow: z.number().min(0).max(100).default(52),
+    speed: z.number().min(150).max(900).default(480),
     mono: z.boolean(),
   }),
   seo: z.object({ title: str, description: str, image }),

@@ -1,0 +1,261 @@
+.glass-links,
+.intro-badges,
+.availability,
+.brief-end {
+  display: flex;
+  align-items: center;
+}
+.glass-links {
+  gap: 2px;
+  margin-inline: -14px;
+}
+.glass-links a {
+  position: relative;
+  padding: 6px 14px;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.liquid-lens {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #ffffff25, #ffffff08 60%, #ffffff18);
+  box-shadow:
+    inset 0 1px 1px #ffffff55,
+    inset 0 -1px 1px #ffffff24,
+    0 5px 16px #0002;
+  pointer-events: none;
+}
+.intro-badges {
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.Center .intro-badges {
+  justify-content: center;
+}
+.Center .intro-badges .badge {
+  margin: 0;
+}
+.availability {
+  font:
+    500 13px/1.45 "Inter Variable",
+    sans-serif;
+  color: #dedede;
+  gap: 9px;
+  letter-spacing: -0.2px;
+}
+.availability:hover {
+  color: white;
+}
+.Available {
+  --signal: #74edaf;
+}
+.Booked {
+  --signal: #ffc36e;
+}
+.availability:before,
+.portrait small:is(.Available, .Booked):before {
+  content: "";
+  background: var(--signal);
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 100%;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--signal) 10%, transparent),
+    0 0 14px var(--signal);
+}
+.portrait small {
+  width: max-content;
+  max-width: 95%;
+}
+.portfolio .reel,
+.portfolio .viewer {
+  overflow: visible;
+  isolation: isolate;
+}
+.ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  filter: blur(clamp(26px, 5vw, 78px)) saturate(1.55);
+  border-radius: inherit;
+}
+.portfolio .viewer {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.viewer article {
+  max-height: 94dvh;
+  overflow: auto;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #ffffff24;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #191919ee, #090909f5);
+  box-shadow:
+    inset 0 1px 1px #ffffff15,
+    0 16px 54px #0007;
+}
+.viewer video {
+  aspect-ratio: auto 16/9;
+  object-fit: contain;
+}
+.viewer h3 {
+  font-size: clamp(16px, 2.2vw, 24px);
+}
+.viewer .round {
+  flex: none;
+}
+.viewer .viewer-nav {
+  margin: 14px 0 0;
+  gap: 8px;
+  font-size: 14px;
+}
+.viewer-nav span {
+  color: #aaa;
+}
+.viewer-nav button {
+  padding: 6px 0;
+}
+.viewer-nav button:hover {
+  color: #fff;
+}
+.viewer-nav svg {
+  width: 16px;
+}
+.viewer article > div:first-child {
+  gap: 14px;
+}
+.viewer::backdrop {
+  animation: fog-in 0.28s ease-out both;
+}
+@keyframes fog-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.brief-form {
+  min-width: 0;
+  padding: clamp(19px, 2.5vw, 34px);
+  border-radius: 28px;
+  border: 1px solid #ffffff1f;
+  box-shadow:
+    inset 0 1px #ffffff0b,
+    0 24px 50px #0004;
+  background: linear-gradient(140deg, #ffffff0e, #ffffff03), var(--panel);
+  backdrop-filter: blur(var(--blur));
+  font:
+    500 13px/1.5 "Inter Variable",
+    sans-serif;
+  text-align: left;
+}
+.brief-form h3 {
+  margin: 0 0 23px;
+  font-size: 26px;
+}
+.brief-form:focus {
+  outline: none;
+}
+.brief-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 15px;
+}
+.brief-form label {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: #d8d8da;
+  margin-bottom: 16px;
+}
+.brief-form :is(input:not([hidden]), select, textarea) {
+  font:
+    400 15px/1.5 "Inter Variable",
+    sans-serif;
+  min-width: 0;
+  width: 100%;
+  background: #0b0b0c99;
+  color: white;
+  padding: 12px 13px;
+  resize: vertical;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+}
+.brief-form option {
+  background: #191919;
+}
+.brief-form :is(input, select, textarea):focus {
+  outline: 1px solid #ffffff90;
+  box-shadow: 0 0 0 4px #ffffff08;
+}
+.brief-form ::placeholder {
+  color: #999;
+}
+.brief-form p[role="alert"] {
+  color: #ffc597;
+  font-size: 14px;
+}
+.brief-end {
+  gap: 14px;
+  justify-content: space-between;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.brief-end small {
+  font-size: 12px;
+  color: var(--copy);
+}
+.brief-form .pill {
+  min-height: 48px;
+  padding: 11px 20px;
+  font-size: 14px;
+  white-space: normal;
+}
+.brief-success {
+  padding: 28px 0;
+}
+.brief-success > svg {
+  color: #74edaf;
+  margin-bottom: 16px;
+}
+@media (max-width: 1279px) {
+  .glass-links {
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+  }
+}
+@media (max-width: 1050px) and (min-width: 851px), (max-width: 520px) {
+  .brief-fields {
+    grid-template-columns: 1fr;
+  }
+  .brief-form :is(input:not([hidden]), select, textarea) {
+    font-size: 16px;
+  }
+  .brief-form .pill {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .intro-badges {
+    gap: 12px;
+  }
+  .availability {
+    font-size: 12px;
+  }
+  .viewer .viewer-nav {
+    font-size: 13px;
+  }
+  .viewer .round {
+    width: 38px;
+    height: 38px;
+  }
+}

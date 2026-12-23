@@ -1,0 +1,166 @@
+.activity {
+  max-width: 1080px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.activity-top,
+.stats-range,
+.chart-labels,
+.brief-tools,
+.sender {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.activity-top,
+.chart-labels,
+.sender {
+  justify-content: space-between;
+  color: #b8b8be;
+  font-size: 13px;
+}
+.activity button {
+  font-size: 13px;
+  padding: 9px 12px;
+}
+.stats-range [aria-pressed="true"] {
+  color: #ffae66;
+  border-color: #ff84147a;
+  background: #ff841412;
+}
+.figures,
+.brief-card dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 0 16px;
+}
+.figures > div,
+.report {
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: clamp(15px, 2vw, 28px);
+  background: linear-gradient(135deg, #ffffff09, transparent), #18181a;
+}
+.figures > div,
+dt {
+  font-size: 13px;
+  color: #bdbdbf;
+}
+.figures strong {
+  font-size: clamp(23px, 3.1vw, 40px);
+  letter-spacing: -0.05em;
+  font-weight: 530;
+  color: #fff;
+  display: block;
+}
+.report {
+  margin: 0 0 16px;
+}
+.daily {
+  display: flex;
+  height: 170px;
+  gap: clamp(2px, 0.6vw, 12px);
+  background: repeating-linear-gradient(
+    to top,
+    #ffffff12 0 1px,
+    transparent 1px 25%
+  );
+  margin: 38px 0 8px;
+}
+.daily > div {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.daily span {
+  width: 100%;
+  max-width: 56px;
+  position: relative;
+  min-height: 2px;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(#ffa65a, #ff7e17aa);
+}
+.daily b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.chart-labels,
+.brief-tools {
+  margin-bottom: 0;
+}
+.activity table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.activity :is(th, td) {
+  padding: 12px 5px;
+  border-top: 1px solid var(--edge);
+}
+.activity th {
+  font-weight: 500;
+  color: #aaa;
+}
+.activity :is(th, td):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.sender {
+  margin: 0;
+}
+.sender b {
+  font-size: 20px;
+  color: white;
+}
+.sender i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: var(--orange);
+}
+.brief-card dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px 0;
+  border-block: 1px solid var(--edge);
+  margin-top: 18px;
+}
+.brief-card dd {
+  margin: 4px 0 0;
+}
+.brief-card a {
+  color: #ffae66;
+}
+.brief-card p {
+  white-space: pre-wrap;
+  margin: 18px 0 24px;
+}
+.brief-tools a {
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  .figures {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .figures > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 10px;
+  }
+  .brief-card dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

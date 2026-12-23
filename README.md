@@ -23,6 +23,16 @@ The public showreel requests muted autoplay and looping playback. Its only on-pa
 
 In **Projects → Cover** or **Intro & showreel → Poster**, use **Choose from video** once a video is attached. Drag the slider, play or pause the preview, or use the arrow buttons to move by 0.05 seconds. **Use frame** uploads a JPEG from the displayed frame, up to 1920 pixels on its longest side. **Save draft** or **Publish** to keep your selection. **Upload image** and **Replace image** remain available if you prefer a custom cover or the video host blocks frame capture.
 
+### Studio tools
+
+- **Profile** controls the availability light and text. The initial setting is Available. Choose Booked or Hidden when appropriate. Clear the custom text to use the status label automatically.
+- **Contact** controls the brief form. It replaces the contact banner while enabled. The project types come from visible Services. In **Navigation**, choose whether the main action goes directly to the form or to the saved link. Draft previews disable submission.
+- **Inquiries** displays submitted briefs. Refresh to check for new messages. Mark messages read, delete them, or open an email reply in your mail app. There is no automatic email forwarding. Inbox actions take effect immediately.
+- **Analytics** shows the last 7 or 30 UTC days. Page views include repeat visits. Plays count project videos that start in the viewer. Playback time is approximate. Draft previews, hover videos and showreel loops are excluded. Reporting honors Do Not Track and Global Privacy Control. Disabling collection stops new reports after publishing and preserves historical totals.
+- **Appearance** controls the navigation highlight, project expansion, transition duration and video glow. Set glow to zero to switch it off. Reduced motion preferences disable the visual effects.
+
+Hosted activity uses private subcollections under `graftmotion_polo/studio` for inquiries, daily aggregate counters and submission limits. The local version stores test activity in `.storage/studio-activity.json`. Briefs contain personal contact information. Keep this data private and remove old inquiries when they are no longer needed.
+
 ## Storage and hosting
 
 Without hosting credentials the app uses `.storage/` in this folder, including local uploads up to 1 GB per file. Back up that directory separately. Published and draft content are separate. Media links are accessible to anyone with the URL, even before you publish a draft. Removing an entry does not erase the media file. Use only portfolio media suitable for public access.

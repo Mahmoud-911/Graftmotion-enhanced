@@ -46,7 +46,7 @@ export async function session(on: boolean, secure: boolean) {
   });
 }
 const creds = process.env.FIREBASE_SERVICE_ACCOUNT;
-async function collection() {
+export async function collection() {
   const { getApps, initializeApp, cert } = await import("firebase-admin/app");
   const { getFirestore } = await import("firebase-admin/firestore");
   const app =

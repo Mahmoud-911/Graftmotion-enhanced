@@ -1,6 +1,7 @@
 import original from "@/data/original.json";
 import {
   galleryLabels,
+  studioDefaults,
   item,
   sections,
   type Content,
@@ -28,6 +29,10 @@ export const defaultAppearance: Content["appearance"] = {
   cursor: true,
   interactiveGlass: true,
   hoverPreviews: true,
+  liquidNav: true,
+  expansion: true,
+  glow: 52,
+  speed: 480,
   mono: true,
 };
 const block = (
@@ -65,6 +70,7 @@ const projects = [...original.featuredWork, ...original.moreWork]
     ),
   );
 export const defaults: Content = {
+  studio: studioDefaults,
   gallery: galleryLabels,
   intro: {
     role: "Motion Graphics Designer",

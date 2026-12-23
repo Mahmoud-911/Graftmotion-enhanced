@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 import { mkdir, unlink, open } from "node:fs/promises";
 import path from "node:path";
 import { NextRequest } from "next/server";
+import { changeBrief, days, inbox } from "@/lib/activity";
+import { z } from "zod";
 
 const fail = (error: string, status = 400) =>
   Response.json({ error }, { status });
@@ -105,6 +107,28 @@ export async function POST(
     } else {
       if (!(await loggedIn()))
         return fail("Session expired. Please sign in again.", 401);
+      if (action === "analytics") return Response.json(await days());
+      if (action === "inbox") {
+        const { before } = await req.json();
+        const rows = await inbox(
+          Number.isSafeInteger(before) ? before : Number.MAX_SAFE_INTEGER,
+        );
+        return Response.json({
+          rows: rows.slice(0, 50),
+          more: rows.length > 50,
+        });
+      }
+      if (action === "brief") {
+        const edit = z
+          .object({
+            id: z.string().uuid(),
+            op: z.enum(["read", "unread", "delete"]),
+          })
+          .safeParse(await req.json());
+        if (!edit.success) return fail("Invalid request.");
+        await changeBrief(edit.data.id, edit.data.op);
+        return Response.json({ ok: true });
+      }
       if (action === "authorize") return await authorize();
       if (
         action === "upload" &&

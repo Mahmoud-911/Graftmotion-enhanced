@@ -1,6 +1,7 @@
 "use client";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -33,6 +34,7 @@ import { motion } from "motion/react";
 import type { Content, Entry, Section, Key } from "@/lib/content";
 import "./portfolio.css";
 import { canHover, MouseEffects, NoteCursor } from "./MouseEffects";
+import { GlassLinks, Glow, Inquiry, usePlayback, useVisits } from "./Studio";
 
 const live = (items: Entry[]) => items.filter((i) => !i.hidden);
 function Heading({ s }: { s: Section }) {
@@ -50,9 +52,11 @@ function Heading({ s }: { s: Section }) {
 function Showreel({
   intro,
   viewingProject,
+  glow,
 }: {
   intro: Content["intro"];
   viewingProject: boolean;
+  glow: number;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -85,6 +89,11 @@ function Showreel({
   }
   return (
     <figure className="reel frame" aria-label="Showreel">
+      <Glow
+        video={ref}
+        src={intro.video}
+        strength={viewingProject ? 0 : glow}
+      />
       <video
         ref={ref}
         autoPlay
@@ -119,7 +128,7 @@ function Project({
   previews,
 }: {
   p: Entry;
-  open: (p: Entry) => void;
+  open: (p: Entry, source: HTMLElement) => void;
   previews: boolean;
 }) {
   const [hovering, hover] = useState(false);
@@ -145,9 +154,9 @@ function Project({
         if (e.pointerType === "mouse" && previews && canHover()) hover(true);
       }}
       onPointerLeave={() => hover(false)}
-      onClick={() => {
+      onClick={(e) => {
         hover(false);
-        open(p);
+        open(p, e.currentTarget);
       }}
       aria-label={"Watch " + p.title}
     >
@@ -198,7 +207,7 @@ function HomeGallery({
   labels,
 }: {
   projects: Entry[];
-  open: (p: Entry) => void;
+  open: (p: Entry, source: HTMLElement) => void;
   previews: boolean;
   labels: Content["gallery"];
 }) {
@@ -253,31 +262,96 @@ function HomeGallery({
 }
 function Viewer({
   p,
-  close,
+  close: done,
   projects,
   select,
+  source,
+  speed,
+  glow,
+  analytics,
 }: {
+  source: HTMLElement | null;
+  speed: number;
+  glow: number;
+  analytics: boolean;
   p: Entry;
   close: () => void;
   projects: Entry[];
   select: (project: Entry) => void;
 }) {
   const box = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const closing = useRef(false);
+  usePlayback(player, p.video, analytics);
   const position = projects.indexOf(p);
   const step = (direction: number) =>
     select(
       projects[(position + direction + projects.length) % projects.length],
     );
-  useEffect(() => {
+  function fly(el: HTMLDialogElement, reverse: boolean) {
+    if (!speed || !source || !source.isConnected) return;
+    const from = source.getBoundingClientRect(),
+      to = el.getBoundingClientRect();
+    if (!from.width || !to.width) return;
+    const x = from.left + from.width / 2 - to.left - to.width / 2,
+      y = from.top + from.height / 2 - to.top - to.height / 2;
+    return el.animate(
+      [
+        {
+          transform:
+            "translate(" +
+            x +
+            "px," +
+            y +
+            "px) scale(" +
+            from.width / to.width +
+            "," +
+            from.height / to.height +
+            ")",
+          opacity: 0.4,
+        },
+        { transform: "none", opacity: 1 },
+      ],
+      {
+        duration: reverse ? speed * 0.65 : speed,
+        direction: reverse ? "reverse" : "normal",
+        easing: reverse
+          ? "cubic-bezier(.6,0,.8,.3)"
+          : "cubic-bezier(.16,.82,.22,1)",
+      },
+    );
+  }
+  function close() {
+    if (closing.current) return;
+    closing.current = true;
+    player.current?.pause();
+    const el = box.current!;
+    const finish = () => {
+      el.close();
+      done();
+      source?.focus({ preventScroll: true });
+    };
+    const animation = fly(el, true);
+    if (animation) void animation.finished.then(finish, finish);
+    else finish();
+  }
+  useLayoutEffect(() => {
     const el = box.current!;
     el.showModal();
-    return () => el.close();
+    const opening = fly(el, false);
+    return () => {
+      opening?.cancel();
+      el.close();
+    };
   }, []);
   return (
     <dialog
       ref={box}
       aria-label={p.title}
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
       onKeyDown={(event) => {
         if (
           event.target instanceof HTMLVideoElement ||
@@ -296,6 +370,7 @@ function Viewer({
       }}
       className="viewer"
     >
+      <Glow video={player} src={p.video} strength={glow} />
       <article>
         <div>
           <h3 aria-live="polite">{p.title}</h3>
@@ -306,6 +381,7 @@ function Viewer({
         {p.video ? (
           <video
             key={p.video}
+            ref={player}
             src={p.video}
             controls
             playsInline
@@ -352,9 +428,34 @@ export default function Portfolio({
     contact: c,
   } = d;
   const [selected, select] = useState<Entry | null>(null);
+  const source = useRef<HTMLElement | null>(null);
+  function open(p: Entry, button: HTMLElement) {
+    source.current = button;
+    select(p);
+  }
   const root = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState(false);
-  const animate = a.animation;
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const animate = a.animation && !reduced;
+  const studio = d.studio;
+  const analytics = studio.analytics && !preview;
+  useVisits(analytics);
+  const glow = animate ? a.glow : 0;
+  const showForm = studio.inquiry;
+  const status =
+    studio.availability === "Hidden"
+      ? ""
+      : f.status.trim() ||
+        (studio.availability === "Booked"
+          ? "Currently booked"
+          : "Available for projects");
   const previews = animate && a.hoverPreviews && !selected;
   const href = (link: string) =>
     preview && /^\/(?:$|#|projects|contact)/.test(link)
@@ -393,7 +494,11 @@ export default function Portfolio({
     </a>
   ));
   const cta = (
-    <a className="nav-cta" onClick={() => setMenu(false)} href={href(n.link)}>
+    <a
+      className="nav-cta"
+      onClick={() => setMenu(false)}
+      href={href(showForm && studio.useFormLink ? "/contact#inquiry" : n.link)}
+    >
       <Sparkles size={19} strokeWidth={1.5} />
       {n.cta}
     </a>
@@ -417,7 +522,7 @@ export default function Portfolio({
   const covers = (count: number) => (
     <div className="covers">
       {projects.slice(0, count).map((p, j) => (
-        <Project p={p} key={j} open={select} previews={previews} />
+        <Project p={p} key={j} open={open} previews={previews} />
       ))}
     </div>
   );
@@ -459,7 +564,9 @@ export default function Portfolio({
                       {brandIcon}
                     </div>
                   )}
-                  {f.status && <small>{f.status}</small>}
+                  {status && (
+                    <small className={studio.availability}>{status}</small>
+                  )}
                 </div>
                 <h3>{f.name}</h3>
                 <p>{f.role}</p>
@@ -642,13 +749,15 @@ export default function Portfolio({
               ))}
               {contactInfo}
             </div>
-            {c.banner ? (
+            {showForm ? (
+              <Inquiry data={d} preview={preview} />
+            ) : c.banner ? (
               <div className="frame">
                 <img src={c.banner} alt="" />
               </div>
             ) : (
               projects[1] && (
-                <Project p={projects[1]} open={select} previews={previews} />
+                <Project p={projects[1]} open={open} previews={previews} />
               )
             )}
           </div>
@@ -691,7 +800,11 @@ export default function Portfolio({
       <header className={menu ? "expanded" : ""}>
         {logo}
         <nav>
-          {nav}
+          <GlassLinks
+            items={links.map((l) => ({ ...l, link: href(l.link) }))}
+            close={() => setMenu(false)}
+            speed={animate && a.liquidNav ? a.speed : 0}
+          />
           {cta}
         </nav>
         <button
@@ -711,7 +824,17 @@ export default function Portfolio({
         <>
           <div className={"intro " + i.alignment}>
             <div>
-              {i.role && <span className="badge">{i.role}</span>}
+              <div className="intro-badges">
+                {i.role && <span className="badge">{i.role}</span>}
+                {status && (
+                  <a
+                    className={"availability " + studio.availability}
+                    href={href(showForm ? "/contact#inquiry" : "/contact")}
+                  >
+                    {status}
+                  </a>
+                )}
+              </div>
               <h1>
                 {i.headline}
                 <span>{i.emphasis}</span>
@@ -747,7 +870,9 @@ export default function Portfolio({
               )}
             </div>
           </div>
-          {i.video && <Showreel intro={i} viewingProject={!!selected} />}
+          {i.video && (
+            <Showreel intro={i} viewingProject={!!selected} glow={glow} />
+          )}
         </>
       )}
       {d.order
@@ -763,7 +888,7 @@ export default function Portfolio({
               {k === "projects" && home ? (
                 <HomeGallery
                   projects={projects}
-                  open={select}
+                  open={open}
                   previews={previews}
                   labels={d.gallery}
                 />
@@ -793,6 +918,10 @@ export default function Portfolio({
       </footer>
       {selected && (
         <Viewer
+          source={source.current}
+          speed={animate && a.expansion ? a.speed : 0}
+          glow={glow}
+          analytics={analytics}
           p={selected}
           projects={projects}
           select={select}

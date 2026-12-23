@@ -30,6 +30,8 @@ import {
   EyeOff,
   Menu,
   X,
+  Inbox,
+  ChartNoAxesCombined,
   HandHeart,
   MonitorPlay,
 } from "lucide-react";
@@ -42,7 +44,10 @@ import {
 } from "@/lib/content";
 import "./editor.css";
 import FramePicker from "./FramePicker";
+import { Activity } from "./Activity";
 const tabs = [
+  ["analytics", "Analytics", ChartNoAxesCombined],
+  ["inbox", "Inquiries", Inbox],
   ["intro", "Intro & showreel", Play],
   ["projects", "Projects", Folder],
   ["clients", "Clients", UsersRound],
@@ -419,6 +424,15 @@ export default function Editor({
     return (
       <label key={key}>
         {name}
+        {kind === "range"
+          ? " · " +
+            val +
+            (key.endsWith(".glow")
+              ? "%"
+              : key.endsWith(".speed")
+                ? " ms"
+                : " px")
+          : ""}
         {kind === "area" ? (
           <textarea
             value={val}
@@ -441,8 +455,15 @@ export default function Editor({
         ) : (
           <input
             type={kind}
-            min={0}
-            max={60}
+            min={key === "appearance.speed" ? 150 : 0}
+            max={
+              key === "appearance.speed"
+                ? 900
+                : key === "appearance.glow"
+                  ? 100
+                  : 60
+            }
+            step={key === "appearance.speed" ? 10 : undefined}
             value={val}
             onChange={(e) =>
               edit(kind === "range" ? Number(e.target.value) : e.target.value)
@@ -557,6 +578,19 @@ export default function Editor({
   }
   function panel() {
     switch (tab) {
+      case "analytics":
+      case "inbox":
+        return (
+          <>
+            <Activity kind={tab} api={api} />
+            {tab === "analytics" &&
+              field(
+                ["studio", "analytics"],
+                "Collect anonymous playback and page counts",
+                "switch",
+              )}
+          </>
+        );
       case "intro":
         return (
           <div className="columns">
@@ -608,7 +642,12 @@ export default function Editor({
             {f("brand", "Site name")}
             {f("logo", "Logo", "image")}
             {f("cta", "Action button")}
-            {f("link", "Action link")}
+            {field(
+              ["studio", "useFormLink"],
+              "Open the project form from this button when enabled",
+              "switch",
+            )}
+            {f("link", "Action link when the form is off")}
             {list(["navigation", "links"], "Link", {
               title: "Label",
               link: "Destination",
@@ -690,9 +729,13 @@ export default function Editor({
               "switch",
             )}
             {f("hoverPreviews", "Muted project previews on hover", "switch")}
+            {f("liquidNav", "Liquid glass navigation", "switch")}
+            {f("expansion", "Expand from project cover", "switch")}
+            {f("glow", "Ambient video glow", "range")}
+            {f("speed", "Transition duration", "range")}
             <p className="muted">
-              These effects use a mouse and respect reduced motion. Turn on
-              Motion effects to enable them.
+              Motion effects respect the visitor’s reduced motion setting. Set
+              glow to zero to turn it off.
             </p>
             {f("mono", "Monochrome covers", "switch")}
           </>
@@ -760,7 +803,13 @@ export default function Editor({
                 {f("name", "Name")}
                 {f("portrait", "Profile photo", "image")}
                 {f("role", "Role")}
-                {f("status", "Availability")}
+                {field(
+                  ["studio", "availability"],
+                  "Availability indicator",
+                  "select",
+                  ["Available", "Booked", "Hidden"],
+                )}
+                {f("status", "Custom availability text (optional)")}
                 {f("bio", "Bio", "area")}
                 {f("skills", "Skills, separated by commas", "area")}
                 {f("button", "Contact button")}
@@ -768,6 +817,20 @@ export default function Editor({
             )}
             {tab === "contact" && (
               <>
+                <h2>Project inquiries</h2>
+                {field(
+                  ["studio", "inquiry"],
+                  "Show a project form instead of the contact banner",
+                  "switch",
+                )}
+                {field(["studio", "formTitle"], "Form title")}
+                {field(["studio", "submit"], "Send button")}
+                {field(["studio", "success"], "Confirmation message", "area")}
+                <p className="muted">
+                  Briefs go to Inquiries in this admin. Project types come from
+                  Services. Change the availability indicator in Profile.
+                </p>
+                <hr />
                 {f("email", "Email")}
                 {f("emailButton", "Email label")}
                 {f("social", "Social link")}
@@ -803,8 +866,10 @@ export default function Editor({
         <nav>
           {tabs.map(([id, name, Icon], j) => (
             <div key={id}>
-              {(j === 0 || id === "navigation") && (
-                <h4>{j === 0 ? "Content" : "Site"}</h4>
+              {(j === 0 || id === "intro" || id === "navigation") && (
+                <h4>
+                  {j === 0 ? "Studio" : id === "intro" ? "Content" : "Site"}
+                </h4>
               )}
               <button
                 disabled={busy}
@@ -863,7 +928,7 @@ export default function Editor({
         <fieldset
           disabled={busy}
           key={tab}
-          className={tab === "intro" ? "" : "narrow"}
+          className={tab === "intro" || tab === "analytics" ? "" : "narrow"}
         >
           {panel()}
         </fieldset>
